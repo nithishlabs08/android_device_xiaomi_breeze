@@ -1,11 +1,15 @@
 #
 # Copyright (C) 2026 The Android Open Source Project
-# Copyright (C) 2026 SebaUbuntu's TWRP device tree generator
 #
 # SPDX-License-Identifier: Apache-2.0
 #
 
 LOCAL_PATH := device/xiaomi/breeze
+
+# Dynamic partitions & Virtual A/B
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_VIRTUAL_AB_OTA := true
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -13,23 +17,50 @@ AB_OTA_POSTINSTALL_CONFIG += \
     FILESYSTEM_TYPE_system=ext4 \
     POSTINSTALL_OPTIONAL_system=true
 
-# Boot control HAL
-PRODUCT_PACKAGES += \
-    android.hardware.boot@1.0-impl \
-    android.hardware.boot@1.0-service
-
-PRODUCT_PACKAGES += \
-    bootctrl.parrot
-
-PRODUCT_STATIC_BOOT_CONTROL_HAL := \
-    bootctrl.parrot \
-    libgptutils \
-    libz \
-    libcutils
-
+# Update engine, A/B & QCOM decryption tools
 PRODUCT_PACKAGES += \
     otapreopt_script \
     cppreopts.sh \
     update_engine \
     update_verifier \
-    update_engine_sideload
+    update_engine_sideload \
+    qcom_decrypt \
+    qcom_decrypt_fbe
+
+# Touchscreen firmware, flashlight kernel module, twrp.flags, and crypto HAL blobs for recovery
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/twrp.flags:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/twrp.flags \
+    $(LOCAL_PATH)/prebuilt/firmware/novatek_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/novatek_ts_fw.bin \
+    $(LOCAL_PATH)/prebuilt/firmware/novatek_ts_mp.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/novatek_ts_mp.bin \
+    $(LOCAL_PATH)/prebuilt/firmware/novatek_ts_fw.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_ts_fw.bin \
+    $(LOCAL_PATH)/prebuilt/firmware/novatek_ts_mp.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/novatek_ts_mp.bin \
+    $(LOCAL_PATH)/prebuilt/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_ts_fw_huaxing.bin \
+    $(LOCAL_PATH)/prebuilt/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/focaltech_mp_fw_huaxin.ini \
+    $(LOCAL_PATH)/prebuilt/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw_huaxing.bin \
+    $(LOCAL_PATH)/prebuilt/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_mp_fw_huaxin.ini \
+    $(LOCAL_PATH)/prebuilt/modules/camera.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/camera.ko \
+    device/qcom/twrp-common/crypto/system/bin/prepdecrypt.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/prepdecrypt.sh \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/gpfspath_oem_config.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/gpfspath_oem_config.xml \
+    $(LOCAL_PATH)/prebuilt/crypto/system/etc/vintf/manifest.xml:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/vintf/manifest.xml \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest.xml \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.keymaster@4.1-qti.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.keymaster@4.1-qti.xml \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti-rkp.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti-rkp.xml \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqtikeymint.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libqtikeymint.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libQSEEComAPI.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libQSEEComAPI.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libdiag.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libdiag.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libdrmfs.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libdrmfs.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libdrmtime.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libdrmtime.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libtime_genoff.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libtime_genoff.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/librpmb.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/librpmb.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libssd.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libssd.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqisl.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libqisl.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libGPreqcancel.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libGPreqcancel.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libGPreqcancel_svc.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libGPreqcancel_svc.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libkeymasterdeviceutils.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libkeymasterdeviceutils.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libkeymasterutils.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libkeymasterutils.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libkeymasterprovision.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libkeymasterprovision.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqtikeymaster4.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libqtikeymaster4.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqcbor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libqcbor.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/vendor.qti.hardware.qseecom@1.0.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/vendor.qti.hardware.qseecom@1.0.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so
