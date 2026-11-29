@@ -1,0 +1,29 @@
+diff --git a/mkbootimg.py b/mkbootimg.py
+index e0b0839..0da79c8 100755
+--- a/mkbootimg.py
++++ b/mkbootimg.py
+@@ -126,7 +126,10 @@ def write_header_v3_and_above(args):
+                            args.cmdline))
+     if args.header_version >= 4:
+         # The signature used to verify boot image v4.
+-        args.output.write(pack('I', BOOT_IMAGE_V4_SIGNATURE_SIZE))
++        boot_signature_size = 0
++        if args.gki_signing_key and args.gki_signing_algorithm:
++            boot_signature_size = BOOT_IMAGE_V4_SIGNATURE_SIZE
++        args.output.write(pack('I', boot_signature_size))
+     pad_file(args.output, BOOT_IMAGE_HEADER_V3_PAGESIZE)
+ 
+ 
+@@ -577,11 +580,8 @@ def add_boot_image_signature(args, pagesize):
+     """
+     args.output.flush()  # Flush the buffer for signature calculation.
+ 
+-    # Appends zeros if the signing key is not specified.
++    # Skip signature if signing key is not specified (e.g. header v4 recovery.img).
+     if not args.gki_signing_key or not args.gki_signing_algorithm:
+-        zeros = b'\x00' * BOOT_IMAGE_V4_SIGNATURE_SIZE
+-        args.output.write(zeros)
+-        pad_file(args.output, pagesize)
+         return
+ 
+     avbtool = 'avbtool'  # Used from otatools.zip or Android build env.

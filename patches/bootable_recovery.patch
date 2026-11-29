@@ -1,0 +1,82 @@
+diff --git a/gui/action.cpp b/gui/action.cpp
+index 293dd164a..d5c47ae90 100755
+--- a/gui/action.cpp
++++ b/gui/action.cpp
+@@ -2601,15 +2601,22 @@ int GUIAction::flashlightImpl(std::string arg __unused)
+ 		}
+ 		
+ 		if (!path_one.empty()) {
+-			bright_one = path_one + "/brightness";
+-			max_one = path_one + "/max_brightness";
+-			if (TWFunc::Path_Exists(max_one)) {
+-				TWFunc::read_file(max_one, max_brt_one);
+-			} else {
++			if (TWFunc::Path_Exists(path_one + "/brightness")) {
++				bright_one = path_one + "/brightness";
++				max_one = path_one + "/max_brightness";
++				if (TWFunc::Path_Exists(max_one)) {
++					TWFunc::read_file(max_one, max_brt_one);
++				} else {
++					max_brt_one = "1";
++				}
++			} else if (TWFunc::Path_Exists(path_one)) {
++				// Direct sysfs control node (e.g. Xiaomi factory_test_flash/rear_flash)
++				bright_one = path_one;
+ 				max_brt_one = "1";
+ 			}
+-			if (TWFunc::Path_Exists(bright_one)) {
++			if (!bright_one.empty() && TWFunc::Path_Exists(bright_one)) {
+ 				TWFunc::read_file(bright_one, fl_one_on);
++				fl_one_on.erase(fl_one_on.find_last_not_of(" \n\r\t") + 1);
+ 				// If we use flashlight first time after reboot, always enable it
+ 				if (fl_one_on == "0" || fl_used == "0") {
+ 					TWFunc::write_to_file(bright_one, max_brt_one);
+diff --git a/gui/libguitwrp_defaults.go b/gui/libguitwrp_defaults.go
+index 92b163210..ab9af2293 100644
+--- a/gui/libguitwrp_defaults.go
++++ b/gui/libguitwrp_defaults.go
+@@ -42,8 +42,13 @@ func printCustomThemeWarning(theme string, location string) {
+ 
+ func copyThemeResources(ctx android.BaseContext, dirs []string, files []string) {
+ 	outDir := ctx.Config().Getenv("OUT")
++	if !strings.HasPrefix(outDir, "/") {
++		outDir = getBuildAbsDir(ctx) + outDir
++	}
+ 	twRes := outDir + "/recovery/root/twres/"
+-	os.MkdirAll(twRes, os.ModePerm)
++	if err := os.MkdirAll(twRes, os.ModePerm); err != nil {
++		fmt.Println("MkdirAll twRes err:", err)
++	}
+ 	recoveryDir := getRecoveryAbsDir(ctx)
+ 	theme := determineTheme(ctx)
+ 	for idx, dir := range dirs {
+@@ -57,13 +62,17 @@ func copyThemeResources(ctx android.BaseContext, dirs []string, files []string)
+ 		} else {
+ 			dirToCopy = recoveryDir + dir
+ 		}
+-		copyDir(dirToCopy, destDir)
++		if err := copyDir(dirToCopy, destDir); err != nil {
++			fmt.Println("copyDir err:", dirToCopy, "->", destDir, err)
++		}
+ 	}
+ 	for idx, file := range files {
+ 		_ = idx
+ 		fileToCopy := recoveryDir + file
+ 		fileDest := twRes + path.Base(file)
+-		copyFile(fileToCopy, fileDest)
++		if err := copyFile(fileToCopy, fileDest); err != nil {
++			fmt.Println("copyFile err:", fileToCopy, "->", fileDest, err)
++		}
+ 	}
+ 	data, err := ioutil.ReadFile(recoveryDir + "variables.h")
+ 	if err != nil {
+@@ -174,6 +183,9 @@ func copyThemeResources(ctx android.BaseContext, dirs []string, files []string)
+ 
+ func copyCustomTheme(ctx android.BaseContext, customTheme string) {
+ 	outDir := ctx.Config().Getenv("OUT")
++	if !strings.HasPrefix(outDir, "/") {
++		outDir = getBuildAbsDir(ctx) + outDir
++	}
+ 	twRes := outDir + "/recovery/root/twres/"
+ 	os.MkdirAll(twRes, os.ModePerm)
+ 	fileDest := twRes + path.Base(customTheme)
