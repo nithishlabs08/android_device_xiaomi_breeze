@@ -168,6 +168,7 @@ TW_DEFAULT_BRIGHTNESS := 150
 
 # Battery / Power Supply
 OF_USE_LEGACY_BATTERY_SERVICES := 1
+TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone22/temp"
 
 # OrangeFox R12 Build Variables
 OF_AB_DEVICE_WITH_RECOVERY_PARTITION := 1
