@@ -108,6 +108,9 @@ finish()
 		$setprop_bin "ro.orangefox.device_model" "Redmi 13 5G / POCO M6 Plus 5G"
 	fi
 
+	DEV_MODEL=$(getprop ro.orangefox.device_model)
+	[ -n "$DEV_MODEL" ] && [ -f /config/usb_gadget/g1/strings/0x409/product ] && echo "$DEV_MODEL" > /config/usb_gadget/g1/strings/0x409/product
+
 	if [ "$SETPATCH" = "true" ]; then
 		is_system_mounted=$(getprop $SCRIPTNAME.system_mounted)
 		if [ "$is_system_mounted" = 1 ]; then
