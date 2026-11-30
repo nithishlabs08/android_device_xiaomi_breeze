@@ -9,6 +9,7 @@ LOCAL_PATH := device/xiaomi/breeze
 # Dynamic partitions & Virtual A/B
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_VIRTUAL_AB_OTA := true
+PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
@@ -39,12 +40,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw_huaxing.bin \
     $(LOCAL_PATH)/prebuilt/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_mp_fw_huaxin.ini \
     $(LOCAL_PATH)/prebuilt/modules/camera.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/camera.ko \
-    device/qcom/twrp-common/crypto/system/bin/prepdecrypt.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/prepdecrypt.sh \
+    $(LOCAL_PATH)/recovery/root/system/bin/prepdecrypt.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/prepdecrypt.sh \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/gpfspath_oem_config.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/gpfspath_oem_config.xml \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/ueventd.rc:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/ueventd.rc \
     $(LOCAL_PATH)/prebuilt/crypto/system/etc/vintf/manifest.xml:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/vintf/manifest.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.keymaster@4.1-qti.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.keymaster@4.1-qti.xml \
-    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti-rkp.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti-rkp.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqtikeymint.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libqtikeymint.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libQSEEComAPI.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libQSEEComAPI.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libdiag.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libdiag.so \
@@ -63,4 +64,17 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqcbor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libqcbor.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/vendor.qti.hardware.qseecom@1.0.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/vendor.qti.hardware.qseecom@1.0.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so \
-    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so \
+    $(LOCAL_PATH)/recovery/root/system/bin/vendor.qti.hardware.qteeconnector@1.0-service:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/vendor.qti.hardware.qteeconnector@1.0-service \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/init/android.hardware.security.keymint-service-qti.rc:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/init/android.hardware.security.keymint-service-qti.rc \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libQTEEConnector_vendor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libQTEEConnector_vendor.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libQTEEConnector_listener.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libQTEEConnector_listener.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libminkdescriptor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libminkdescriptor.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libminksocket_vendor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libminksocket_vendor.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libGPQTEEC_vendor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libGPQTEEC_vendor.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-qti.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-qti.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libboot_control_qti.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libboot_control_qti.so

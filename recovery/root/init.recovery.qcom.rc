@@ -50,33 +50,40 @@ on fs
     chmod 0660 /dev/ufs-bsg
     chown system system /dev/ufs-bsg
 
+    # Permissions for QSEECom DMA-BUF heaps & devices
+    chmod 0666 /dev/dma_heap/qcom,qseecom
+    chown system system /dev/dma_heap/qcom,qseecom
+    chmod 0666 /dev/dma_heap/qcom,qseecom-ta
+    chown system system /dev/dma_heap/qcom,qseecom-ta
+    chmod 0666 /dev/qseecom
+    chown system drmrpc /dev/qseecom
+    chmod 0666 /dev/ion
+    chown system system /dev/ion
+
     # Load camera.ko so /sys/class/camera/factory_test_flash/rear_flash is created for flashlight
     insmod /vendor/lib/modules/camera.ko
     chown system system /sys/class/camera/factory_test_flash/rear_flash
     chmod 0664 /sys/class/camera/factory_test_flash/rear_flash
 
-on property:sys.listeners.registered=true
-    start keymint-qti
-    start restart_keystore2
+on property:ro.crypto.state=encrypted && property:hwservicemanager.ready=true
+    start qteeconnector-hal-1-0
 
-on property:vendor.sys.listeners.registered=true
-    start keymint-qti
-    start restart_keystore2
+service qteeconnector-hal-1-0 /system/bin/vendor.qti.hardware.qteeconnector@1.0-service
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
+    disabled
+    seclabel u:r:recovery:s0
 
-on property:twrp.all.users.decrypted=true
-    stop keymint-qti
+on property:hwservicemanager.ready=true && property:vendor.sys.listeners.registered=true
+    start keymint-qti
 
 service keymint-qti /system/bin/android.hardware.security.keymint-service-qti
     user root
     group root
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
     disabled
-    oneshot
     seclabel u:r:recovery:s0
 
-service restart_keystore2 /system/bin/start_keystore2.sh
-    user root
-    group root
-    disabled
-    oneshot
-    seclabel u:r:recovery:s0
+
+
