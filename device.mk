@@ -77,4 +77,6 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libGPQTEEC_vendor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libGPQTEEC_vendor.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-qti.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-qti.so \
-    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libboot_control_qti.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libboot_control_qti.so
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libboot_control_qti.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libboot_control_qti.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/librecovery_updater.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/librecovery_updater.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/librecovery_updater_msm.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/librecovery_updater_msm.so
