@@ -15,8 +15,8 @@ $(call inherit-product, device/xiaomi/breeze/device.mk)
 
 PRODUCT_DEVICE := breeze
 PRODUCT_NAME := twrp_breeze
-PRODUCT_BRAND := Redmi
-PRODUCT_MODEL := Redmi 13 5G
+PRODUCT_BRAND := Xiaomi
+PRODUCT_MODEL := breeze
 PRODUCT_MANUFACTURER := xiaomi
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
