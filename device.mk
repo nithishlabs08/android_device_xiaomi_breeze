@@ -41,6 +41,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw_huaxing.bin \
     $(LOCAL_PATH)/prebuilt/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_mp_fw_huaxin.ini \
     $(LOCAL_PATH)/prebuilt/modules/camera.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/camera.ko \
+    $(LOCAL_PATH)/recovery/root/system/etc/task_profiles.json:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/task_profiles.json \
     $(LOCAL_PATH)/recovery/root/system/bin/prepdecrypt.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/prepdecrypt.sh \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/gpfspath_oem_config.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/gpfspath_oem_config.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/ueventd.rc:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/ueventd.rc \
@@ -48,6 +49,16 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.keymaster@4.1-qti.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.keymaster@4.1-qti.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqtikeymint.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libqtikeymint.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqtikeymint.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/libqtikeymint.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/android.hardware.security.keymint-V1-ndk_platform.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/android.hardware.security.keymint-V1-ndk_platform.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/android.hardware.security.keymint-V1-ndk_platform.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/android.hardware.security.keymint-V1-ndk_platform.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/android.hardware.security.secureclock-V1-ndk_platform.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/android.hardware.security.secureclock-V1-ndk_platform.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/android.hardware.security.secureclock-V1-ndk_platform.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/android.hardware.security.secureclock-V1-ndk_platform.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/android.hardware.security.sharedsecret-V1-ndk_platform.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/android.hardware.security.sharedsecret-V1-ndk_platform.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/android.hardware.security.sharedsecret-V1-ndk_platform.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/android.hardware.security.sharedsecret-V1-ndk_platform.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libkeymasterdeviceutils.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/libkeymasterdeviceutils.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libkeymasterutils.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/libkeymasterutils.so \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libqcbor.so:$(TARGET_COPY_OUT_RECOVERY)/root/system/lib64/libqcbor.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libQSEEComAPI.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libQSEEComAPI.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libdiag.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libdiag.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libdrmfs.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libdrmfs.so \
