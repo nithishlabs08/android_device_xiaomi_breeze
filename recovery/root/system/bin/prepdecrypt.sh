@@ -90,6 +90,24 @@ relink()
 
 finish()
 {
+	# Dynamic marketing name detection
+	MODEL=$(getprop ro.product.bootimage.model)
+	[ -z "$MODEL" ] && MODEL=$(getprop ro.product.odm.model)
+	[ -z "$MODEL" ] && [ -n "$TEMPSYS" ] && [ -f "$TEMPSYS/$BUILDPROP" ] && MODEL=$(grep -i -m 1 'ro.product.model=' "$TEMPSYS/$BUILDPROP" | cut -f2 -d'=' -s)
+
+	if [ "$MODEL" = "24066PC95I" ] || echo "$MODEL" | grep -qi "poco"; then
+		log_print 1 "Auto-detected device: POCO M6 Plus 5G ($MODEL)"
+		$setprop_bin "ro.orangefox.device_model" "POCO M6 Plus 5G"
+		$setprop_bin "ro.product.model" "POCO M6 Plus 5G"
+	elif [ "$MODEL" = "2406ERN9CI" ] || echo "$MODEL" | grep -qi "redmi"; then
+		log_print 1 "Auto-detected device: Redmi 13 5G ($MODEL)"
+		$setprop_bin "ro.orangefox.device_model" "Redmi 13 5G"
+		$setprop_bin "ro.product.model" "Redmi 13 5G"
+	else
+		log_print 1 "Device model: $MODEL (unified Redmi 13 5G / POCO M6 Plus 5G)"
+		$setprop_bin "ro.orangefox.device_model" "Redmi 13 5G / POCO M6 Plus 5G"
+	fi
+
 	if [ "$SETPATCH" = "true" ]; then
 		is_system_mounted=$(getprop $SCRIPTNAME.system_mounted)
 		if [ "$is_system_mounted" = 1 ]; then
