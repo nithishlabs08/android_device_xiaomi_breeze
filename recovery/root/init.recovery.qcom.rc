@@ -65,7 +65,15 @@ on fs
     # Load camera.ko so /sys/class/camera/factory_test_flash/rear_flash is created for flashlight
     insmod /vendor/lib/modules/camera.ko
     chown system system /sys/class/camera/factory_test_flash/rear_flash
-    chmod 0664 /sys/class/camera/factory_test_flash/rear_flash
+    chmod 0666 /sys/class/camera/factory_test_flash/rear_flash
+    chown system system /sys/class/leds/vibrator/brightness
+    chmod 0666 /sys/class/leds/vibrator/brightness
+
+on boot
+    chown system system /sys/class/camera/factory_test_flash/rear_flash
+    chmod 0666 /sys/class/camera/factory_test_flash/rear_flash
+    chown system system /sys/class/leds/vibrator/brightness
+    chmod 0666 /sys/class/leds/vibrator/brightness
 
 on property:ro.crypto.state=encrypted && property:hwservicemanager.ready=true
     start qteeconnector-hal-1-0
