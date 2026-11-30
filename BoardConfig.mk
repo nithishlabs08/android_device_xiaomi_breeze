@@ -162,6 +162,9 @@ TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
 TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 150
 
+# Battery / Power Supply
+OF_USE_LEGACY_BATTERY_SERVICES := 1
+
 # OrangeFox R12 Build Variables
 OF_AB_DEVICE_WITH_RECOVERY_PARTITION := 1
 FOX_VIRTUAL_AB_DEVICE := 1
