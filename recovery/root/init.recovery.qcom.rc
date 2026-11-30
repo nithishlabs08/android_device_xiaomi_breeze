@@ -32,6 +32,13 @@ on fs
     symlink /vendor/firmware_mnt /firmware
     wait /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix}
     mount vfat /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /vendor/firmware_mnt ro shortname=lower uid=1000 gid=1000 dmask=227 fmask=337
+    mkdir /vendor/firmware 0755 root root
+    mount none /vendor/firmware_mnt/image /vendor/firmware bind rec
+
+    # Boot ADSP coprocessor for PMIC GLINK battery / charger
+    wait /sys/class/remoteproc/remoteproc0/state 1
+    write /sys/class/remoteproc/remoteproc0/state start
+
     mkdir /mnt/vendor/persist 0755 system system
     wait /dev/block/bootdevice/by-name/persist
     mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist noatime nosuid nodev barrier=1
