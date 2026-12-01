@@ -7,10 +7,12 @@
 LOCAL_PATH := device/xiaomi/breeze
 
 # Dynamic partitions & Virtual A/B
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_VIRTUAL_AB_OTA := true
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
+PRODUCT_SHIPPING_API_LEVEL := 34
 
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
