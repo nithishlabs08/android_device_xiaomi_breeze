@@ -146,10 +146,8 @@ TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
 OF_FLASHLIGHT_ENABLE := 1
 OF_FL_PATH1 := /sys/class/camera/factory_test_flash/rear_flash
 
-# Settings and addons directory: use /persist/Fox so settings survive Format Data / GSI flashes
-FOX_SETTINGS_ROOT_DIRECTORY := /persist
-FOX_MISCELLANEOUS_ROOT_DIRECTORY := /persist
-OF_ALLOW_EARLY_SETTINGS_LOAD := 1
+# Settings and addons directory: use /data/recovery/Fox instead of /sdcard/Fox
+FOX_USE_DATA_RECOVERY_FOR_SETTINGS := 1
 
 # Magisk addon in ramdisk (works with both fastboot .img and .zip)
 FOX_MOVE_MAGISK_INSTALLER_TO_RAMDISK := 1
