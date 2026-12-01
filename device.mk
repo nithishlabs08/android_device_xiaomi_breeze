@@ -80,6 +80,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/system/bin/vendor.qti.hardware.qteeconnector@1.0-service:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/vendor.qti.hardware.qteeconnector@1.0-service \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/init/android.hardware.security.keymint-service-qti.rc:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/init/android.hardware.security.keymint-service-qti.rc \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc \
+    $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/lib64/libQTEEConnector_vendor.so:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib64/libQTEEConnector_vendor.so \

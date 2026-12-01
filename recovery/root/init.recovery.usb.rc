@@ -85,16 +85,24 @@ on property:sys.usb.config=none && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f3
     setprop sys.usb.state ${sys.usb.config}
 
-on property:init.svc.adbd=stopped
+on property:init.svc.adbd=stopped && property:sys.usb.config=adb
     setprop sys.usb.ffs.ready 0
 
-on property:init.svc.fastbootd=stopped
+on property:init.svc.adbd=stopped && property:sys.usb.config=none
+    setprop sys.usb.ffs.ready 0
+
+on property:init.svc.fastbootd=stopped && property:sys.usb.config=fastboot
+    setprop sys.usb.ffs.ready 0
+
+on property:init.svc.fastbootd=stopped && property:sys.usb.config=none
     setprop sys.usb.ffs.ready 0
 
 on property:sys.usb.config=adb && property:sys.usb.configfs=1
+    stop fastbootd
     start adbd
 
 on property:sys.usb.config=fastboot && property:sys.usb.configfs=1
+    stop adbd
     start fastbootd
 
 on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1

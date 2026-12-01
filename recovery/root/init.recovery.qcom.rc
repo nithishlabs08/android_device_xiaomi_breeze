@@ -74,9 +74,8 @@ on boot
     chmod 0666 /sys/class/camera/factory_test_flash/rear_flash
     chown system system /sys/class/leds/vibrator/brightness
     chmod 0666 /sys/class/leds/vibrator/brightness
-
-on property:hwservicemanager.ready=true
     start boot-hal-1-2
+    start health-hal-2-1
 
 on property:ro.crypto.state=encrypted && property:hwservicemanager.ready=true
     start qteeconnector-hal-1-0
