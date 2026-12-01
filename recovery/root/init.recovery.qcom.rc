@@ -44,6 +44,7 @@ on fs
     mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist noatime nosuid nodev barrier=1
     mkdir /persist 0755 system system
     mount none /mnt/vendor/persist /persist bind rec
+    mkdir /persist/Fox 0777 media_rw media_rw
     mkdir /data/vendor/tzstorage 0770 system system
 
     # Permissions for QSEECom RPMB / UFS BSG nodes
