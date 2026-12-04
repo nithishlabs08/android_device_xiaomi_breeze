@@ -178,7 +178,7 @@ OF_USE_LEGACY_BATTERY_SERVICES := 1
 TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone22/temp"
 
 # OrangeFox R12 Build Variables
-PRODUCT_PLATFORM := parrot (sm4450)
+PRODUCT_PLATFORM := parrot
 OF_AB_DEVICE_WITH_RECOVERY_PARTITION := 1
 FOX_VIRTUAL_AB_DEVICE := 1
 FOX_RECOVERY_INSTALL_PARTITION := "/dev/block/bootdevice/by-name/recovery"
