@@ -43,6 +43,26 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/firmware/focaltech_ts_fw_huaxing.bin:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_ts_fw_huaxing.bin \
     $(LOCAL_PATH)/prebuilt/firmware/focaltech_mp_fw_huaxin.ini:$(TARGET_COPY_OUT_RECOVERY)/root/lib/firmware/focaltech_mp_fw_huaxin.ini \
     $(LOCAL_PATH)/prebuilt/modules/camera.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/camera.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/miev.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/miev.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/hqsys_pcba.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/hqsys_pcba.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/hqsysfs.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/hqsysfs.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/xiaomi_panel_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/xiaomi_panel_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/xiaomi_touch_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/xiaomi_touch_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/xiaomi_usb_touch_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/xiaomi_usb_touch_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/xiaomi_headset_touch_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/xiaomi_headset_touch_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/xiaomi_touch.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/xiaomi_touch.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/nvt_36672c.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/nvt_36672c.ko \
+    $(LOCAL_PATH)/prebuilt/modules/5.10/fts_8725.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/5.10/fts_8725.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/xiaomi_panel_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/xiaomi_panel_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/xiaomi_touch_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/xiaomi_touch_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/xiaomi_usb_touch_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/xiaomi_usb_touch_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/xiaomi_headset_touch_notifier.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/xiaomi_headset_touch_notifier.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/xiaomi_touch.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/xiaomi_touch.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/nvt_36672c_n19.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/nvt_36672c_n19.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/fts_8725.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/fts_8725.ko \
+    $(LOCAL_PATH)/prebuilt/modules/6.6/fox_flash.ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/6.6/fox_flash.ko \
+    $(LOCAL_PATH)/recovery/root/system/bin/load_touch.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/load_touch.sh \
+    $(LOCAL_PATH)/recovery/root/system/bin/setup_hw.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/setup_hw.sh \
     $(LOCAL_PATH)/recovery/root/system/etc/task_profiles.json:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/task_profiles.json \
     $(LOCAL_PATH)/recovery/root/system/bin/prepdecrypt.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/prepdecrypt.sh \
     $(LOCAL_PATH)/prebuilt/crypto/vendor/etc/gpfspath_oem_config.xml:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/etc/gpfspath_oem_config.xml \

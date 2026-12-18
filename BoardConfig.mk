@@ -145,7 +145,8 @@ TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
 
 # Flashlight
 OF_FLASHLIGHT_ENABLE := 1
-OF_FL_PATH1 := /sys/class/camera/factory_test_flash/rear_flash
+OF_FL_PATH1 := /sys/class/leds/flashlight
+OF_FL_PATH2 := /sys/class/camera/factory_test_flash/rear_flash
 
 # Settings and addons directory: use /data/recovery/Fox instead of /sdcard/Fox
 OF_USE_DATA_RECOVERY_FOR_SETTINGS := 1
@@ -175,7 +176,7 @@ TW_DEFAULT_BRIGHTNESS := 150
 
 # Battery / Power Supply
 OF_USE_LEGACY_BATTERY_SERVICES := 1
-TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone22/temp"
+TW_CUSTOM_CPU_TEMP_PATH := "/tmp/cpu_temp"
 
 # OrangeFox R12 Build Variables
 PRODUCT_PLATFORM := parrot

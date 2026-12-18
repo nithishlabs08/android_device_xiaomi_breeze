@@ -35,9 +35,8 @@ on fs
     mkdir /vendor/firmware 0755 root root
     mount none /vendor/firmware_mnt/image /vendor/firmware bind rec
 
-    # Boot ADSP coprocessor for PMIC GLINK battery / charger
-    wait /sys/class/remoteproc/remoteproc0/state 1
-    write /sys/class/remoteproc/remoteproc0/state start
+    # Boot ADSP coprocessor (for PMIC GLINK battery) & resolve dynamic CPU thermal zone
+    exec_start setup_hw
 
     mkdir /mnt/vendor/persist 0755 system system
     wait /dev/block/bootdevice/by-name/persist
@@ -62,8 +61,9 @@ on fs
     chmod 0666 /dev/ion
     chown system system /dev/ion
 
-    # Load camera.ko so /sys/class/camera/factory_test_flash/rear_flash is created for flashlight
-    insmod /vendor/lib/modules/camera.ko
+    # Load touchscreen drivers for kernel 5.10 or 6.6 if not already loaded
+    exec_start load_touch
+
     chown system system /sys/class/camera/factory_test_flash/rear_flash
     chmod 0666 /sys/class/camera/factory_test_flash/rear_flash
     chown system system /sys/class/leds/vibrator/brightness
@@ -79,6 +79,20 @@ on boot
 
 on property:ro.crypto.state=encrypted && property:hwservicemanager.ready=true
     start qteeconnector-hal-1-0
+
+service setup_hw /system/bin/sh /system/bin/setup_hw.sh
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
+
+service load_touch /system/bin/sh /system/bin/load_touch.sh
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
 
 service qteeconnector-hal-1-0 /system/bin/vendor.qti.hardware.qteeconnector@1.0-service
     user root
