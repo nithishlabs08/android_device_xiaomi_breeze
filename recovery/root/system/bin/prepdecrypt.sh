@@ -90,12 +90,21 @@ relink()
 
 finish()
 {
-	# Dynamic marketing name detection
+	# Dynamic marketing name detection (check bootloader hardware SKU first)
+	SKU=$(getprop ro.boot.product.hardware.sku)
 	MODEL=$(getprop ro.product.bootimage.model)
 	[ -z "$MODEL" ] && MODEL=$(getprop ro.product.odm.model)
 	[ -z "$MODEL" ] && [ -n "$TEMPSYS" ] && [ -f "$TEMPSYS/$BUILDPROP" ] && MODEL=$(grep -i -m 1 'ro.product.model=' "$TEMPSYS/$BUILDPROP" | cut -f2 -d'=' -s)
 
-	if [ "$MODEL" = "24066PC95I" ] || echo "$MODEL" | grep -qi "poco"; then
+	if [ "$SKU" = "breeze_p_in_pa" ] || [ "$SKU" = "breeze_p_in" ]; then
+		log_print 1 "Auto-detected device via SKU ($SKU): POCO M6 Plus 5G"
+		$setprop_bin "ro.orangefox.device_model" "POCO M6 Plus 5G"
+		$setprop_bin "ro.product.model" "POCO M6 Plus 5G"
+	elif [ "$SKU" = "breeze_in_pa" ] || [ "$SKU" = "breeze_in" ]; then
+		log_print 1 "Auto-detected device via SKU ($SKU): Redmi 13 5G"
+		$setprop_bin "ro.orangefox.device_model" "Redmi 13 5G"
+		$setprop_bin "ro.product.model" "Redmi 13 5G"
+	elif [ "$MODEL" = "24066PC95I" ] || echo "$MODEL" | grep -qi "poco"; then
 		log_print 1 "Auto-detected device: POCO M6 Plus 5G ($MODEL)"
 		$setprop_bin "ro.orangefox.device_model" "POCO M6 Plus 5G"
 		$setprop_bin "ro.product.model" "POCO M6 Plus 5G"
